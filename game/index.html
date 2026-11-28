@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#34202f">
+  <title>Cranberry Run</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><strong>CRANBERRY RUN</strong></div>
+    </header>
+    <section class="game-card" aria-label="Cranberry Run game">
+      <div class="hud">
+        <div class="hud-title"><strong>Race to the woods <span>↗</span></strong></div>
+        <div class="stat"><span>DISTANCE</span><strong><span id="distance">0</span> <small>/ 1000 m</small></strong></div>
+        <div class="stat chase"><span>FARMER GAP</span><div class="gap-track"><div id="gap-fill"></div></div><strong id="gap-label">100%</strong></div>
+        <button id="pause" class="pause" type="button" hidden>Pause</button>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="game" width="1100" height="570" tabindex="0" aria-label="Game track. Use arrow keys to move Cranberry, or drag on the track."></canvas>
+        <div id="overlay" class="overlay">
+          <div class="intro-card">
+            <div class="card-kicker"><span>✦</span> THE CHASE IS ON <span>✦</span></div>
+            <h1>Run, turkey,<br><em>run!</em></h1>
+            <p>Thanksgiving is coming. The woods are waiting. Help Cranberry make a break for it!</p>
+            <button id="start" class="primary" type="button">Start escape <span aria-hidden="true">↗</span></button>
+            <div class="objective"><b>THE MISSION</b><span>Reach the woods at 1,000 m.<br>Keep moving and dodge the hazards!</span></div>
+          </div>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite" tabindex="-1"></div>
+      </div>
+      <div class="control-bar">
+        <div class="control-intro"><b>HOW TO PLAY</b></div>
+        <div class="guide"><span class="key">←</span><span class="key">→</span><span>Move across the track</span></div>
+        <div class="guide"><span class="key">↑</span><span class="key">↓</span><span>Move forward & back</span></div>
+        <div class="guide touch-guide"><span class="tap-icon">✳</span><span>Or drag on the track</span></div>
+      </div>
+    </section>
+  </main>
+  <script src="logic.js"></script><script src="game.js"></script>
+</body>
+</html>

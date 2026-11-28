@@ -1,0 +1,597 @@
+:root {
+  color-scheme: dark;
+  --cream: #fff0d1;
+  --ink: #37212e;
+  --gold: #f8bc59;
+  --rust: #c95535;
+  --muted: #d3b59d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #281c29;
+  color: var(--cream);
+  font-family: Arial,sans-serif;
+  background-image: radial-gradient(ellipse at 50% -20%,#624039 0,transparent 55%);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button: focus-visible,[tabindex]:focus-visible {;
+outline: 3px solid #fff5c8;
+outline-offset: 4px;
+}
+
+.shell {
+  max-width: 1440px;
+  margin: auto;
+  padding: 24px 38px 18px;
+}
+
+.topbar,.brand,.hud,.control-bar,.guide,.control-intro,footer {
+  display: flex;
+  align-items: center;
+}
+
+.topbar {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.brand {
+  gap: 11px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid #a86b55;
+  border-radius: 50%;
+  color: #ffc36b;
+  font-size: 24px;
+}
+
+.brand strong {
+  display: block;
+  font-family: Georgia,serif;
+  font-size: 21px;
+  letter-spacing: 1px;
+}
+
+.eyebrow,.top-note,.stat>span,.card-kicker,.objective b,.control-intro b,footer {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.eyebrow {
+  color: #d8a786;
+}
+
+.top-note {
+  color: #d7b49c;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f3a65d;
+  margin-right: 8px;
+}
+
+.game-card {
+  border: 1px solid #8f5b4d;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 25px 70px #160f1b80;
+}
+
+.hud {
+  height: 86px;
+  background: #3b2532;
+  padding: 15px 26px;
+  gap: 38px;
+}
+
+.hud-title {
+  margin-right: auto;
+}
+
+.hud-title strong {
+  display: block;
+  font-family: Georgia,serif;
+  font-size: 22px;
+  margin-top: 6px;
+}
+
+.hud-title strong span {
+  color: #f4ae58;
+}
+
+.stat {
+  min-width: 140px;
+}
+
+.stat>span {
+  display: block;
+  color: #d8a786;
+  margin-bottom: 8px;
+}
+
+.stat strong {
+  font-family: Georgia,serif;
+  font-size: 23px;
+}
+
+.stat small {
+  font: 12px Arial;
+  color: #d8bba8;
+}
+
+.chase {
+  min-width: 150px;
+  position: relative;
+}
+
+.chase strong {
+  font: 700 11px Arial;
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: #f6ce99;
+}
+
+.gap-track {
+  height: 8px;
+  background: #684653;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.gap-track div {
+  width: 100%;
+  height: 100%;
+  background: #f1b658;
+  border-radius: 8px;
+}
+
+.pause {
+  border: 1px solid #b07b67;
+  background: transparent;
+  color: #fff0d1;
+  border-radius: 6px;
+  padding: 11px 20px;
+  min-height: 44px;
+}
+
+.pause:hover {
+  background: #634051;
+}
+
+.stage {
+  position: relative;
+  background: #d78b58;
+  overflow: hidden;
+  touch-action: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1100/570;
+}
+
+.scene-label {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  color: #ffebc8;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 1px 4px #6e3d3a;
+}
+
+.scene-label span {
+  color: #ffe3a1;
+  margin: 0 5px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 8%;
+  background: linear-gradient(90deg,#482a32a8,transparent 75%);
+}
+
+.intro-card {
+  width: min(410px,48%);
+  padding: 30px 36px;
+  background: #fff0d4;
+  color: #412638;
+  border: 2px solid #fff8e8;
+  border-radius: 8px;
+  box-shadow: 0 10px 0 #613c36aa,0 20px 45px #42293366;
+  position: relative;
+}
+
+.intro-card:before,.intro-card:after {
+  content: '?';
+  position: absolute;
+  color: #d66b43;
+  top: 15px;
+}
+
+.intro-card:before {
+  left: 15px;
+}
+
+.intro-card:after {
+  right: 15px;
+}
+
+.card-kicker {
+  text-align: center;
+  color: #a74f3e;
+  letter-spacing: 2px;
+}
+
+.card-kicker span {
+  color: #de8c54;
+  padding: 0 5px;
+}
+
+h1 {
+  font: 900 clamp(38px,4.3vw,66px)/.92 Georgia,serif;
+  letter-spacing: -2px;
+  margin: 22px 0 14px;
+}
+
+h1 em {
+  color: #c55337;
+  font-style: italic;
+}
+
+.intro-card p {
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 300px;
+  color: #604453;
+  margin: 0 0 20px;
+}
+
+.primary {
+  background: #b94730;
+  color: #fff7df;
+  border: 0;
+  border-radius: 5px;
+  padding: 15px 19px;
+  min-height: 50px;
+  font-weight: 800;
+  width: 100%;
+  text-align: left;
+  box-shadow: 0 4px 0 #813b30;
+}
+
+.primary span {
+  float: right;
+  font-size: 18px;
+}
+
+.primary:hover {
+  background: #9c3828;
+}
+
+.objective {
+  border-top: 1px solid #d6bba5;
+  margin-top: 24px;
+  padding-top: 17px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.objective b {
+  color: #ad573d;
+  white-space: nowrap;
+  font-size: 9px;
+}
+
+.objective span {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #604453;
+}
+
+.status:empty {
+  display: none;
+}
+
+.status:not(:empty) {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #382431;
+  color: #fff3d7;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.control-bar {
+  min-height: 91px;
+  background: #f8e7ca;
+  color: #432b37;
+  padding: 18px 26px;
+  gap: 30px;
+}
+
+.control-intro {
+  gap: 12px;
+  margin-right: auto;
+  min-width: 180px;
+}
+
+.round-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: #e8c79e;
+  border-radius: 50%;
+  font-size: 23px;
+  color: #9f5038;
+}
+
+.control-intro b,.control-intro span:not(.round-icon) {
+  display: block;
+}
+
+.control-intro b {
+  color: #a14d38;
+  margin-bottom: 5px;
+}
+
+.control-intro div span,.guide {
+  font-size: 12px;
+  color: #654c51;
+}
+
+.guide {
+  gap: 5px;
+}
+
+.guide span:last-child {
+  margin-left: 5px;
+}
+
+.key {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: #fff9ec;
+  border: 1px solid #dfc4a6;
+  border-bottom: 3px solid #d4af8f;
+  border-radius: 5px;
+  color: #53343c;
+  font-weight: bold;
+}
+
+.tap-icon {
+  font-size: 25px;
+  color: #b9563c;
+}
+
+footer {
+  justify-content: space-between;
+  padding: 20px 3px;
+  color: #ae8f83;
+  font-size: 9px;
+}
+
+footer b {
+  color: #e6a45a;
+  margin-left: 6px;
+}
+
+@media(max-width:800px) {
+  .shell {
+    padding: 14px;
+  }
+
+  .top-note,.hud-title {
+    display: none;
+  }
+
+  .hud {
+    height: auto;
+    min-height: 70px;
+    gap: 15px;
+    padding: 12px;
+  }
+
+  .stat {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .chase {
+    min-width: 100px;
+  }
+
+  .pause {
+    padding: 8px 12px;
+  }
+
+  .control-bar {
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+
+  .control-intro {
+    width: 100%;
+  }
+
+  .intro-card {
+    padding: 20px;
+    width: min(390px,65%);
+  }
+
+  h1 {
+    font-size: clamp(30px,7vw,52px);
+    margin: 12px 0;
+  }
+
+  .intro-card p {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .objective {
+    margin-top: 15px;
+    padding-top: 12px;
+  }
+
+  .scene-label {
+    top: 10px;
+    left: 10px;
+    font-size: 8px;
+  }
+
+}
+
+@media(max-width:500px) {
+  .brand strong {
+    font-size: 17px;
+  }
+
+  .stage {
+    min-height: 360px;
+  }
+
+  canvas {
+    height: 360px;
+    width: 100%;
+  }
+
+  .overlay {
+    padding: 15px;
+    justify-content: center;
+  }
+
+  .intro-card {
+    width: 100%;
+    max-width: 330px;
+  }
+
+  .scene-label {
+    display: none;
+  }
+
+  .control-bar {
+    gap: 12px;
+  }
+
+  .guide {
+    font-size: 11px;
+  }
+
+  footer {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+}
+
+/* Keep the whole desktop game and guide within a typical laptop viewport. */
+.shell {
+  padding-top: 14px;
+  padding-bottom: 18px;
+}
+
+.topbar {
+  margin-bottom: 10px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+}
+
+.hud {
+  height: 70px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+canvas {
+  aspect-ratio: 1100 / 500;
+}
+
+.intro-card {
+  padding-top: 26px;
+  padding-bottom: 26px;
+}
+
+h1 {
+  margin-top: 18px;
+}
+
+.objective {
+  margin-top: 20px;
+  padding-top: 15px;
+}
+
+.control-bar {
+  min-height: 64px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.control-intro {
+  min-width: 0;
+}
+
+@media (max-width: 800px) {
+  .intro-card {
+    padding: 20px;
+  }
+
+  .control-bar {
+    padding: 14px;
+  }
+
+  h1 {
+    margin: 12px 0;
+  }
+
+  .objective {
+    margin-top: 15px;
+    padding-top: 12px;
+  }
+}
+
+@media (max-width: 500px) {
+  canvas {
+    height: 360px;
+  }
+}

@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const context = {};
+vm.runInNewContext(fs.readFileSync('game/logic.js', 'utf8'), context);
+const game = context.GameRules;
+assert.equal(game.advance({ distance: 0, gap: 100 }, 1, false).distance, 18);
+assert.ok(game.advance({ distance: 0, gap: 100 }, 1, false).gap < 100);
+assert.equal(game.outcome({ distance: 1000, gap: 20 }), 'escaped');
+assert.equal(game.outcome({ distance: 20, gap: 0 }), 'caught');
+assert.equal(game.hazardKind(0, 0.9), 'oven');
+assert.equal(game.hazardKind(1, 0.1), 'knife');
+assert.equal(game.hazardKind(2, 0.1), 'oven');
+assert.equal(game.hazardKind(2, 0.9), 'knife');
+console.log('Game rules passed');
