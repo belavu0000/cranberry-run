@@ -1,9 +1,17 @@
 # Cranberry Run
 
-An original offline browser game about a turkey trying to reach the woods before a farmer catches it. Dodge ovens and carving knives along the farm track.
+[![Make.fun bounty](https://make.fun/badge/turkey-run-game-01.svg)](https://make.fun/bounty/turkey-run-game-01)
+[![Rank](https://make.fun/badge/turkey-run-game-01/belavu0000/cranberry-run/rank.svg)](https://make.fun/bounty/turkey-run-game-01/leaderboard)
+[![Reward](https://make.fun/badge/turkey-run-game-01/belavu0000/cranberry-run/reward.svg)](https://make.fun/bounty/turkey-run-game-01)
 
-Open `game/index.html` in Chrome and select **Start escape**. Move with the arrow keys or drag on the track. Reach 1,000 m before the farmer's gap runs out. The HUD shows distance, chase status, and the pause control.
+Cranberry Run is an original offline arcade game made for the [Make.fun turkey run contest](https://make.fun/bounty/turkey-run-game-01). Guide a turkey through a dusk farmyard, dodging ovens and carving knives on the way to the woods.
 
-Run `node main.ts` on Node 22.18 or later to create the Make.fun dossier, game files, and screenshots in `/output`. Set `MAKEFUN_OUTPUT_DIR` to choose another destination.
+## Play locally
+
+Clone or download this repository, open `game/index.html` directly in Chrome, and select **Start escape**. No installation or network connection is needed to play. Use the arrow keys or drag on the track; reach 1,000 m before the farmer catches up. Use **Pause** and **Resume** to take a break.
+
+## Create the entry dossier
+
+With Node 22.18 or later and three or four gameplay screenshots in `screenshots/`, run `node main.ts` from the repository root. It copies the game and screenshots and writes the dossier to `/output`. Set `MAKEFUN_OUTPUT_DIR` to choose another destination. The dossier is built with the supplied `vendor/makefun-game.ts` library.
 
 The source uses the [MIT license](LICENSE).
